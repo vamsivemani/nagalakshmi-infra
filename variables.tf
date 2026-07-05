@@ -53,7 +53,31 @@ variable "db_password" {
 }
 
 variable "zoho_webhook_path" {
-  description = "API Gateway path that Zoho webhooks POST to (routed directly to SQS)"
+  description = "API Gateway path that Zoho webhooks POST to (routed to the webhook-router Lambda)"
   type        = string
   default     = "/webhooks/zoho"
+}
+
+variable "zoho_entity_header" {
+  description = "HTTP header Zoho sends indicating which entity (customers/orders) the payload is for; matching is case-insensitive"
+  type        = string
+  default     = "entity"
+}
+
+variable "zoho_customer_entity_value" {
+  description = "Value of zoho_entity_header that routes the payload to the customer queue (case-insensitive)"
+  type        = string
+  default     = "customers"
+}
+
+variable "zoho_order_entity_value" {
+  description = "Value of zoho_entity_header that routes the payload to the order queue (case-insensitive)"
+  type        = string
+  default     = "orders"
+}
+
+variable "zoho_action_header" {
+  description = "HTTP header Zoho sends with the action (create/update/delete); passed through as an SQS message attribute, not used for routing"
+  type        = string
+  default     = "action"
 }
