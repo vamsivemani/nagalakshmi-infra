@@ -17,8 +17,6 @@ provider "aws" {
   region = var.aws_region
 }
 
-# ---------- vpc ----------
-
 data "aws_availability_zones" "available" {
   state = "available"
 }
@@ -190,14 +188,6 @@ resource "aws_sqs_queue" "zoho" {
     Name = "${var.project_name}-zoho-queue"
   }
 }
-
-# ---------- webhook router lambda ----------
-# API Gateway -> Lambda: Zoho posts here with an "entity" header
-# (var.zoho_entity_header, e.g. "customers"/"orders") and an "action"
-# header (var.zoho_action_header, e.g. "create"/"update"/"delete"). This
-# Lambda validates the entity header and forwards the body to the queue;
-# operation/entity are embedded in the message body and also attached as
-# SQS message attributes.
 
 data "archive_file" "webhook_router" {
   type        = "zip"
